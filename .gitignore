@@ -1,0 +1,41 @@
+################################
+# ENV FILES (CRITICAL 🔐)
+################################
+.env
+**/.env
+.env.production
+**/.env.production
+.env.development
+**/.env.development
+
+
+
+################################
+# NODE / NPM
+################################
+node_modules
+**/node_modules
+
+################################
+# BUILD OUTPUTS
+################################
+dist
+**/dist
+build
+**/build
+
+################################
+# LOGS
+################################
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+logs
+*.log
+
+################################
+# OS / EDITOR
+################################
+.vscode
+.DS_Store
+Thumbs.db

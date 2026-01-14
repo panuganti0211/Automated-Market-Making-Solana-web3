@@ -1,0 +1,19 @@
+{
+  "watch": [
+    "server.js",
+    "controller",
+    "routes",
+    "models",
+    "utils",
+    "middleware",
+    "db"
+  ],
+  "ignore": [
+    "walletAddress/**",
+    "node_modules/**",
+    "*.log"
+  ],
+  "ext": "js,mjs,cjs",
+  "delay": 1000
+}
+

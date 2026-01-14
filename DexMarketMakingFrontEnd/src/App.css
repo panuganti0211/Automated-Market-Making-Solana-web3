@@ -1,0 +1,314 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* Light Gradient Background for entire app */
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+}
+
+.main-content-area {
+  background: transparent;
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.6);
+  border-radius: 10px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Glass morphism effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Hover effects */
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer effect for cards */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Better spacing for main content */
+.main-content-wrapper {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+/* Mobile responsive improvements */
+@media (max-width: 640px) {
+  .glass-card {
+    backdrop-filter: blur(5px);
+  }
+
+  .app-container {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  }
+}
+
+/* Tablet responsive improvements */
+@media (max-width: 1024px) {
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+/* Ensure proper spacing between components */
+.main-layout {
+  gap: 0.5rem;
+}
+
+/* Active dropdown styling */
+.active-dropdown {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Loading spinner */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mainnet-theme {
+  --network-color: #ef4444;
+  --network-bg: #fef2f2;
+}
+
+.devnet-theme {
+  --network-color: #10b981;
+  --network-bg: #f0fdf4;
+}
+
+.network-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-weight: bold;
+}
+
+/* ==================== PHANTOM STYLE CONNECT BUTTON ==================== */
+.wallet-adapter-button-trigger,
+.wallet-adapter-button.wallet-adapter-button-trigger {
+  height: 44px !important;
+  min-width: 165px !important;
+  padding: 0px 16px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+
+  background: #fff !important;
+  color: #000 !important;
+
+  border: 1.6px solid #d6d6d6 !important;
+  border-radius: 24px !important;
+
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  font-family: "Inter", system-ui, sans-serif !important;
+
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Hover state (Phantom purple accent) */
+.wallet-adapter-button-trigger:hover {
+  border-color: #ab9ff2 !important;
+  background: #f7f5ff !important;
+  color: #5f48e0 !important;
+}
+
+/* Active tap feedback */
+.wallet-adapter-button-trigger:active {
+  transform: translateY(1px) !important;
+  opacity: 0.9;
+}
+
+/* Wallet already connected look */
+.wallet-adapter-button-trigger.connected,
+.wallet-adapter-button-trigger[aria-expanded="false"]:not(:disabled) {
+  border-color: #5f48e0 !important;
+  background: #f5f3ff !important;
+  color: #5f48e0 !important;
+  box-shadow: 0 0 0 3.5px rgba(95, 72, 224, 0.18) !important;
+}
+
+/* Wallet Icon */
+.wallet-adapter-button-start-icon img,
+.wallet-adapter-button-start-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ==================== PHANTOM DROPDOWN PANEL ==================== */
+.wallet-adapter-dropdown-list {
+  margin-top: 8px !important;
+  width: 245px !important;
+  padding: 6px !important;
+
+  background: rgba(12, 17, 31, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 18px !important;
+  backdrop-filter: blur(10px);
+  font-family: "Inter", system-ui, sans-serif;
+
+  animation: phantomDrop 0.18s ease-out;
+  overflow: hidden;
+}
+
+/* Dropdown open animation */
+@keyframes phantomDrop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+/* ==================== PHANTOM DROPDOWN LIST ITEMS ==================== */
+.wallet-adapter-dropdown-list-item {
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 4px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+/* Hover */
+.wallet-adapter-dropdown-list-item:hover {
+  background: rgba(95, 72, 224, 0.28) !important;
+  color: white !important;
+}
+
+/* Selected active wallet */
+.wallet-adapter-dropdown-list-item.wallet-adapter-dropdown-list-item-active {
+  background: rgba(95, 72, 224, 0.35) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Remove last margin */
+.wallet-adapter-dropdown-list-item:last-child {
+  margin-bottom: 0px !important;
+}
+
+/* Wallet icon size in dropdown */
+.wallet-adapter-dropdown-list-item img,
+.wallet-adapter-dropdown-list-item svg {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 6px;
+  opacity: 1;
+}
+
+.wallet-adapter-button-trigger.wallet-connected {
+  border-color: #5f48e0 !important;
+  background: #f5f3ff !important;
+  color: #5f48e0 !important;
+  box-shadow: 0 0 0 3.5px rgba(95, 72, 224, 0.18) !important;
+}
